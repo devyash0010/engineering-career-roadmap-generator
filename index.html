@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Engineering Career Roadmap Generator</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<h1>Engineering Career Roadmap Generator</h1>
+
+<form id="form">
+
+<label>Your Name</label><br>
+<input type="text" id="name" placeholder="Enter your name">
+<br><br>
+
+<label>Your Skills</label><br>
+<input type="text" id="skills" placeholder="Example: Python, SQL, HTML">
+<br><br>
+
+<label>Select Career Goal</label><br>
+
+<select id="goal">
+
+{% for goal in goals %}
+<option value="{{goal}}">{{goal}}</option>
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<button type="submit">Generate Roadmap</button>
+
+</form>
+
+<br>
+
+<h2>Result</h2>
+
+<pre id="result"></pre>
+
+<script>
+
+document.getElementById("form").addEventListener("submit", async function(e){
+
+e.preventDefault()
+
+const name = document.getElementById("name").value
+const skills = document.getElementById("skills").value
+const goal = document.getElementById("goal").value
+
+
+const response = await fetch("/generate",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+name:name,
+skills:skills,
+goal:goal
+})
+
+})
+
+const data = await response.json()
+document.getElementById("result").innerHTML = `
+<h2>Career Goal: ${data.roadmap.career_goal}</h2>
+
+<p>${data.roadmap.description}</p>
+
+<h3>Core Skills to Learn</h3>
+<ul>
+${data.roadmap.missing_core.map(skill => `<li>${skill}</li>`).join("")}
+</ul>
+
+<h3>Advanced Skills</h3>
+<ul>
+${data.roadmap.missing_advanced.map(skill => `<li>${skill}</li>`).join("")}
+</ul>
+
+<h3>Projects</h3>
+<ul>
+${data.roadmap.projects.map(p => `<li>${p.title} (${p.difficulty})</li>`).join("")}
+</ul>
+`;
+})
+
+</script>
+
+</body>
+
+</html>

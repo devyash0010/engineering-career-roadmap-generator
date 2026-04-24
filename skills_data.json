@@ -1,0 +1,78 @@
+
+{
+  "career_paths": {
+    "Software Developer": {
+      "icon": "💻",
+      "description": "Build robust applications and systems.",
+      "core_skills": ["Python", "Data Structures", "Git", "SQL"],
+      "advanced_skills": ["System Design", "Docker", "Cloud"],
+      "suggested_projects": [
+        {
+          "title": "Portfolio Website",
+          "description": "Showcase your projects.",
+          "difficulty": "Beginner",
+          "tech": ["HTML", "CSS", "JavaScript"]
+        },
+        {
+          "title": "URL Shortener",
+          "description": "Create a backend service.",
+          "difficulty": "Intermediate",
+          "tech": ["Python", "Flask"]
+        }
+      ],
+      "resources": [
+        {"name": "CS50", "url": "https://cs50.harvard.edu"},
+        {"name": "LeetCode", "url": "https://leetcode.com"}
+      ],
+      "milestones": [
+        "Learn Python basics",
+        "Build a web project",
+        "Deploy an app"
+      ]
+    },
+
+    "Data Scientist": {
+      "icon": "📊",
+      "description": "Analyze data and build predictive models.",
+      "core_skills": ["Python", "Pandas", "Statistics"],
+      "advanced_skills": ["Machine Learning", "Deep Learning"],
+      "suggested_projects": [
+        {
+          "title": "Sales Data Analysis",
+          "description": "Analyze dataset trends.",
+          "difficulty": "Beginner",
+          "tech": ["Python", "Pandas"]
+        }
+      ],
+      "resources": [
+        {"name": "Kaggle", "url": "https://kaggle.com"}
+      ],
+      "milestones": [
+        "Learn data analysis",
+        "Train ML model"
+      ]
+    },
+
+    "AI Engineer": {
+      "icon": "🤖",
+      "description": "Develop AI powered systems.",
+      "core_skills": ["Python", "Machine Learning"],
+      "advanced_skills": ["Deep Learning", "Transformers"],
+      "suggested_projects": [
+        {
+          "title": "AI Chatbot",
+          "description": "Build chatbot using NLP.",
+          "difficulty": "Intermediate",
+          "tech": ["Python", "NLP"]
+        }
+      ],
+      "resources": [
+        {"name": "HuggingFace", "url": "https://huggingface.co"}
+      ],
+      "milestones": [
+        "Learn ML basics",
+        "Build AI project"
+      ]
+    }
+  }
+}
